@@ -68,7 +68,9 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    if (event.request.mode === 'navigate') {
+    if (
+  event.request.mode === 'navigate' &&
+  (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'))) { {
       try {
         const response = await fetch(event.request, { cache: 'no-store' });
         if (await validHTML(response)) return response;
